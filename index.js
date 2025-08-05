@@ -3,6 +3,13 @@ const express=require('express')
 const app=express()
 const port=4000
 
+const githubData={
+    "username": "neutralcharge",
+    "age": 20,
+    "FavoriateColor": "blue"
+
+}
+
 app.get('/',(req,res) =>{
     res.send('Hello World')
 }
@@ -23,4 +30,8 @@ app.get('/youtube',(req,res)=>{
 app.listen(process.env.PORT, ()=>{
     //if sucessfully listening
     console.log(`Example app listeong to port ${port}`)
+})
+
+app.get('/githubData',(req,res)=>{
+    res.json(githubData)
 })
